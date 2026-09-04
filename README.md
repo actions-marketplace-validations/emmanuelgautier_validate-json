@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Validate JSON
         uses: emmanuelgautier/validate-json@v2
@@ -65,7 +65,10 @@ that your JSON files adhere to your desired structure and requirements.
 
 ## About
 
-This action uses [ajv](https://ajv.js.org/) to validate JSON files.
+This action uses [ajv](https://ajv.js.org/) to validate JSON files, with
+[ajv-formats](https://ajv.js.org/packages/ajv-formats.html) enabled so schemas
+can use the `format` keyword (`date`, `date-time`, `email`, `uuid`, `ipv4`,
+`ipv6`, etc.).
 
 ## License
 

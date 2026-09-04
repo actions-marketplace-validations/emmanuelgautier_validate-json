@@ -32,7 +32,7 @@ jobs:
 
       - name: Setup Node.js
         id: setup-node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
@@ -68,6 +68,26 @@ jobs:
         with:
           files: '__fixtures__/valid.json'
           schema: '__fixtures__/schema.json'
+
+      - name: Print Output
+        id: output
+        run: echo "${{ steps.test-action.outputs.valid }}"
+
+  test-formats-action:
+    name: GitHub Actions Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v7
+
+      - name: Test Local Action
+        id: test-action
+        uses: ./
+        with:
+          files: '__fixtures__/formats-valid.json'
+          schema: '__fixtures__/formats-schema.json'
 
       - name: Print Output
         id: output
